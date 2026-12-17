@@ -18,6 +18,7 @@ final readonly class CustomizeRequestClient implements ClientInterface
     public function sendRequest(RequestInterface $request): ResponseInterface
     {
         $config = $this->configManager->get(CustomizeRequestConfig::class, $request->getUri()->getHost());
+
         return $this->client->sendRequest(($config->callback)($request));
     }
 }

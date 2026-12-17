@@ -42,6 +42,7 @@ final readonly class SerializableResponseService
     public function store(string $key, ResponseInterface $response, ?int $limitByte = null): SerializableResponse
     {
         $limitByte ??= $this->limitByte;
+
         if ($limitByte > 0 && $response->getBody()->getSize() > $limitByte) {
             $extension = $this->findExtensionFromHeadersAction->execute($response);
             $file = $this->fileFactory->create($this->cacheKeyToFileInfoTransformer->transform($key, $extension));

@@ -20,6 +20,7 @@ class Bootstrap
     public function bootWebApplication(): Container
     {
         $this->setupContainer();
+
         return $this->configurator->createContainer();
     }
 

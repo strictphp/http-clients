@@ -27,14 +27,17 @@ final class Response
             /** @var callbackResponseType $content */
             return ($content)($request);
         }
+
         if (is_string($content) && is_file($content)) {
             if (str_ends_with($content, self::FileExtension)) {
                 $body = self::restore(new LoadCustomFileService(), $content);
             } else {
                 $body = file_get_contents($content);
+
                 if ($body === false) {
                     throw new LogicException('Failed to read file: ' . $content);
                 }
+
                 $body = rtrim($body);
             }
         } else {
@@ -53,6 +56,7 @@ final class Response
         if ($response === null) {
             return null;
         }
+
         if ($response instanceof SerializableResponse) {
             return $response->response;
         }

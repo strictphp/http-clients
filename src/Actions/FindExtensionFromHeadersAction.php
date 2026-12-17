@@ -20,6 +20,7 @@ final class FindExtensionFromHeadersAction implements FindExtensionFromHeadersAc
                 str_contains($lower, 'xml') => 'xml',
                 default => null,
             };
+
             if ($extension !== null) {
                 return $extension;
             }

@@ -108,6 +108,7 @@ final readonly class LogCache implements CacheInterface
             foreach ($keys as $item) {
                 $allKeys[] = $item;
             }
+
             $strKey = implode(', ', $allKeys);
         } else {
             $allKeys = $keys;
@@ -118,6 +119,7 @@ final readonly class LogCache implements CacheInterface
             'action' => $action,
             'key' => $allKeys,
         ];
+
         if ($this->showData) {
             $context += $data;
         }

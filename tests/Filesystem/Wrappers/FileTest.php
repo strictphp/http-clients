@@ -17,8 +17,8 @@ final class FileTest extends TestCase
     public static function data(): array
     {
         return [[static function (self $self) {
-                $self->assert();
-            }], ];
+            $self->assert();
+        }], ];
     }
 
     /**

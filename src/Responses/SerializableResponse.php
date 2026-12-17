@@ -69,6 +69,7 @@ final readonly class SerializableResponse implements Serializable, Stringable
     public function setExternalBody(FileInterface $file): ResponseInterface
     {
         $stream = (new HttpFactory())->createStreamFromFile($file->getPathname());
+
         return $this->response->withBody($stream);
     }
 

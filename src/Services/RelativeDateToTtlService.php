@@ -28,9 +28,11 @@ final readonly class RelativeDateToTtlService
 
         if ($then <= $now) {
             $interval = $now->diff($then);
+
             if ($interval->d >= 1 || $interval->m >= 1 || $interval->y >= 1) {
                 throw new LogicException('The relative time must be in the future.');
             }
+
             $then = $then->modify('+1 day');
         }
 

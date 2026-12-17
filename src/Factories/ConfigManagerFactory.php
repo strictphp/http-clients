@@ -70,6 +70,7 @@ final readonly class ConfigManagerFactory
         if (isset($config[$this->keyDefault])) {
             $configManager->addDefault($this->buildConfigManager($config[$this->keyDefault]));
         }
+
         unset($config[$this->keyDefault]);
 
         foreach ($config as $host => $values) {
@@ -90,6 +91,7 @@ final readonly class ConfigManagerFactory
             if ($parameters === null) {
                 continue;
             }
+
             if ($parameters instanceof ConfigInterface) {
                 $objectConfig = $parameters;
             } else {

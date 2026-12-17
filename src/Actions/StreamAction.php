@@ -21,6 +21,7 @@ final readonly class StreamAction implements StreamActionContract
             while ($stream->eof() === false) {
                 $file->write($stream->read($buffer ?? $this->buffer));
             }
+
             $stream->rewind();
         } else {
             $file->write((string) $stream);

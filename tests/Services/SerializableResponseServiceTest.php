@@ -20,8 +20,8 @@ final class SerializableResponseServiceTest extends TestCase
     public static function data(): array
     {
         return [[static function (self $self) {
-                    $self->assert();
-                }], ];
+            $self->assert();
+        }], ];
     }
 
     /**

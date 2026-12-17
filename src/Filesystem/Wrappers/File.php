@@ -36,8 +36,10 @@ final class File implements FileInterface
         if ($this->isFile() === false) {
             return null;
         }
+
         if ($this->isTllExpired()) {
             $this->remove();
+
             return null;
         }
 
@@ -53,6 +55,7 @@ final class File implements FileInterface
         }
 
         $ttlFile = $this->ttlFile();
+
         if (is_file($ttlFile)) {
             unlink($ttlFile);
         }
@@ -92,6 +95,7 @@ final class File implements FileInterface
         if (is_file($this->ttlFile()) === false) {
             return false;
         }
+
         $time = (int) file_get_contents($this->ttlFile());
 
         return $time < time();
