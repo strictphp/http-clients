@@ -66,6 +66,7 @@
     "lint:upgrade": "vendor/bin/rector process",
     "lint:upgrade:check": "vendor/bin/rector process --dry-run",
     "qa": [
+      "@composer audit",
       "@tests",
       "@cs",
       "@stan"
