@@ -31,16 +31,19 @@ final readonly class StoreClient implements ClientInterface
         }
 
         $state = new HttpStateEntity($request);
+
         try {
             $response = $this->client->sendRequest($request);
         } catch (SuccessRequestEventExceptionInterface $exception) {
             $this->success($config, $state, $exception->getResponse());
+
             throw $exception;
         } catch (Throwable $throwable) {
             if ($config->onFail) {
                 $failed = new FailedRequestEvent($state->finish(), $throwable);
                 $this->saveForPhpstormRequest->save($failed);
             }
+
             throw $throwable;
         }
 

@@ -42,6 +42,7 @@ final readonly class SaveForPhpstormRequest
         foreach (Headers::toIterable($event->request->getHeaders()) as $header) {
             $file->write($header . Headers::Eol);
         }
+
         $file->write(Headers::Eol);
 
         $this->streamAction->execute($event->request->getBody(), $file, $this->bufferSize);

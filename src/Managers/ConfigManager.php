@@ -48,6 +48,7 @@ final class ConfigManager
             if ($this->defaultExists($configs::class)) {
                 throw new LogicException(sprintf('Default config for "%s" already exists.', $configs::class));
             }
+
             $this->forceDefault($configs);
         }
     }

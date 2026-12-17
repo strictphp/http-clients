@@ -34,13 +34,16 @@ final readonly class EventClient implements ClientInterface
         $httpState = new HttpStateEntity($request);
 
         $this->eventDispatcher->dispatch(new BeforeRequestEvent($httpState));
+
         try {
             $response = $this->client->sendRequest($request);
         } catch (SuccessRequestEventExceptionInterface $exception) {
             $this->success($httpState, $exception->getResponse());
+
             throw $exception;
         } catch (Throwable $throwable) {
             $this->eventDispatcher->dispatch(new FailedRequestEvent($httpState->finish(), $throwable));
+
             throw $throwable;
         }
 

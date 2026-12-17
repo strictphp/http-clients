@@ -22,6 +22,7 @@ final class Host
         }
 
         $levels = explode('.', $host);
+
         if (count($levels) < 2) {
             throw new LogicException(sprintf('Minimum levels for domain is 2. Not allowed: %s', $host));
         }

@@ -31,10 +31,12 @@ final class RelativeDateToTtlServiceTest extends TestCase
     public function testExtendFailed(): void
     {
         $service = $this->givenRelativeDateToTtlService();
+
         try {
             $service->extend('-1 day');
             Assert::fail('Expected LogicException was not thrown.');
-        } catch (LogicException $logicException) { // @phpstan-ignore catch.neverThrown
+            // @phpstan-ignore catch.neverThrown
+        } catch (LogicException $logicException) {
             Assert::assertSame('The relative time must be in the future.', $logicException->getMessage());
         }
     }
@@ -46,7 +48,8 @@ final class RelativeDateToTtlServiceTest extends TestCase
         try {
             $service->time('lorem ipsum');
             Assert::fail('Expected LogicException was not thrown.');
-        } catch (LogicException $logicException) { // @phpstan-ignore catch.neverThrown
+            // @phpstan-ignore catch.neverThrown
+        } catch (LogicException $logicException) {
             Assert::assertSame('Invalid time format. Use "H:i" or "H:i:s".', $logicException->getMessage());
         }
     }

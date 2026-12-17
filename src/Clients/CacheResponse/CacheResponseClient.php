@@ -67,6 +67,7 @@ final readonly class CacheResponseClient implements ClientInterface
         if ($ttl === CacheResponseConfig::TtlEndOfDay) {
             return $this->relativeDateToTtlService->midnight();
         }
+
         if (Time::matchTime($ttl)) {
             return $this->relativeDateToTtlService->time($ttl);
         }

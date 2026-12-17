@@ -121,6 +121,7 @@ class HttpClientsExtension extends CompilerExtension
     private function buildClient(string $class, string $alias): void
     {
         $parameters = [];
+
         if ($class === CacheResponseClient::class) {
             $parameters = [
                 'cache' => $this->prefix('@cache'),

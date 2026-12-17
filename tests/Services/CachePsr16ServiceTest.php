@@ -16,8 +16,8 @@ final class CachePsr16ServiceTest extends TestCase
     public static function data(): array
     {
         return [[static function (self $self) {
-                    $self->assert();
-                }], ];
+            $self->assert();
+        }], ];
     }
 
     /**

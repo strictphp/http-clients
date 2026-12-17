@@ -19,14 +19,14 @@ final class CacheKeyToFileInfoTransformerTest extends TestCase
     {
         return [
             [static function (self $self) {
-                    $self->assert('/12/12.test', '12');
-                }],
+                $self->assert('/12/12.test', '12');
+            }],
             [static function (self $self) {
-                    $self->assert('/123456/78/789.test', '123456/789');
-                }],
+                $self->assert('/123456/78/789.test', '123456/789');
+            }],
             [static function (self $self) {
-                    $self->assert('tmp/123456/78/789.test', '123456/789', 'tmp');
-                }],
+                $self->assert('tmp/123456/78/789.test', '123456/789', 'tmp');
+            }],
             [
                 static function (self $self) {
                     $self->assert(new LogicException('Cache key must be at least 2 characters long.'), '1', 'tmp');
@@ -47,6 +47,7 @@ final class CacheKeyToFileInfoTransformerTest extends TestCase
     public function assert(string|Exception $expected, string $key, string $tempDir = ''): void
     {
         $transformer = new CacheKeyToFileInfoTransformer($tempDir);
+
         if ($expected instanceof Exception) {
             $this->expectExceptionObject($expected);
         }

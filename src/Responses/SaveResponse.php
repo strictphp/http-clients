@@ -83,6 +83,7 @@ final readonly class SaveResponse
         string $extension,
     ): FileInterface {
         $code = $response->getStatusCode();
+
         return $this->fileFactory->create(
             $this->makePathAction->execute($event, sprintf('RES.%d.%s', $code, $extension)),
         );

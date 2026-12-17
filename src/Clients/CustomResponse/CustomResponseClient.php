@@ -19,6 +19,7 @@ class CustomResponseClient implements ClientInterface
     public function sendRequest(RequestInterface $request): ResponseInterface
     {
         $config = $this->configManager->get(CustomResponseConfig::class, $request->getUri()->getHost());
+
         if ($config->enabled === false) {
             $this->client->sendRequest($request);
         }
