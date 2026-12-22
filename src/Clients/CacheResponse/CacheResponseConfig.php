@@ -14,7 +14,7 @@ final class CacheResponseConfig extends AbstractConfig
     public function __construct(
         public int|string $ttl = 0,
         public bool $saveOnly = false,
-        public bool $enabled = true,
+        public bool $enabled = false,
         public ?int $limitByte = null,
         private ?CacheKeyMakerActionContract $cacheKeyMakerAction = null,
     ) {

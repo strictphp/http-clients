@@ -7,7 +7,7 @@ use StrictPhp\HttpClients\Entities\AbstractConfig;
 final class EventConfig extends AbstractConfig
 {
     public function __construct(
-        public bool $enabled = true,
+        public bool $enabled = false,
     ) {
     }
 }
