@@ -4,6 +4,8 @@ The HTTP Clients package provides a collection of HTTP clients that can be used 
 
 ## Features
 
+> **All clients are disabled by default.** Adding a client to the middlewares does nothing until you enable it by its config (`enabled: true`), for all hosts or only for the hosts you need.
+
 - Uses PSR container for dependency injection.
 - **[CacheResponseClient](#cacheresponseclient-file)**: Utilizes PSR-6 (simple-cache) for caching responses, improving development speed by serving cached responses for subsequent requests.
 - **[CircuitBreakerClient](#circuitbreakerclient-file)**: Stops calling a host which is down, the pause after each failure in a row grows by the Fibonacci sequence (1, 2, 3, 5, ... minutes) up to a configured maximum.
@@ -79,7 +81,7 @@ These examples demonstrate how to efficiently manage HTTP requests and responses
 
 Config manager is designed for setting different configuration per host (IP, domain). Each HTTP client can contain `Config` class in their namespace. 
 
-Every client is disabled by default (`enabled: false`), enable it by its config for all hosts or for the given host.
+Every client is disabled by default (`enabled: false`), enable it by its config for all hosts (`addDefault`) or for the given host (`add`).
 
 **Setting up default configuration**
 

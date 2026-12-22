@@ -57,6 +57,8 @@ services:
 				# - @psrHttp.middleware.event 
 ```
 
+> **Všichni klienti jsou v základu vypnutí.** Přidání klienta do middlewares samo nic neudělá, každý si ho zapne podle svého v jeho konfiguraci (`enabled: true`), pro všechny hosty, nebo jen pro ty, kde ho potřebuje.
+
 Už jenom chybí si ukázat jak si nakonfigurujeme requesty na hosty. Každý middleware má k sobě konfigurační třídu, na příklad CacheResponseClient má CacheResponseConfig.
 
 ```neon

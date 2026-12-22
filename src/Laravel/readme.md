@@ -64,6 +64,8 @@ return [
 ];
 ```
 
+> **All clients are disabled by default.** Adding a client to the middlewares does nothing until you enable it by its config (`enabled: true`), for all hosts or only for the hosts you need.
+
 Now, let's see how to configure requests for hosts. Each middleware has a corresponding configuration class; for example, `CacheResponseClient` has `CacheResponseConfig`.
 
 ```php
