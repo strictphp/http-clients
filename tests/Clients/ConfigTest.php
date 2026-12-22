@@ -7,6 +7,7 @@ use PHPUnit\Framework\TestCase;
 use StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig;
 use StrictPhp\HttpClients\Clients\CustomResponse\CustomResponseConfig;
 use StrictPhp\HttpClients\Clients\Event\EventConfig;
+use StrictPhp\HttpClients\Clients\Retry\RetryConfig;
 use StrictPhp\HttpClients\Clients\Sleep\SleepConfig;
 use StrictPhp\HttpClients\Clients\Store\StoreConfig;
 
@@ -33,5 +34,10 @@ final class ConfigTest extends TestCase
     public function testDefaultIsDisabled(object $config): void
     {
         self::assertFalse($config->enabled);
+    }
+
+    public function testRetryIsDisabledByDefault(): void
+    {
+        self::assertSame(1, (new RetryConfig())->tries);
     }
 }

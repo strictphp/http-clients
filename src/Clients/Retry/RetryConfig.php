@@ -18,7 +18,7 @@ final class RetryConfig extends AbstractConfig
      * @param positive-int $tries - 1 is disabled
      */
     public function __construct(
-        public readonly int $tries = 2,
+        public readonly int $tries = 1,
         ?callable $isMyException = null,
     ) {
         $this->isMyException = $isMyException ?? static fn (
