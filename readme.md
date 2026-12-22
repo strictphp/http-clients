@@ -175,7 +175,7 @@ This is first endpoint for debugging. If you use [ClientsFactory](src/Factories/
 
 ### MockClient ([file](src/Clients/Mock/MockClient.php))
 
-MockClient use for tests, you define response for current scope.
+MockClient use for tests, you define responses for current scope, each of them is returned once. See [Testing](#testing).
 
 ### RetryClient ([file](src/Clients/Retry/RetryClient.php))
 
@@ -203,6 +203,21 @@ $client = new MockClient(__DIR__ . '/dir/filename.shttp');
 $response = $client->sendRequest($request);
 
 $response instanceof \Psr\Http\Message\ResponseInterface;
+```
+
+Every response is returned only once. Pass a list to return more responses in order, or a [TestQueue](src/Clients/Mock/TestQueue.php) to add responses during the test. When the queue is empty, `LogicException` is thrown.
+
+```php
+use GuzzleHttp\Psr7\Response;
+use StrictPhp\HttpClients\Clients\Mock\MockClient;
+use StrictPhp\HttpClients\Clients\Mock\TestQueue;
+
+$queue = new TestQueue([__DIR__ . '/dir/filename.shttp']);
+$client = new MockClient($queue);
+
+$queue->addResponse(new Response(204));
+$queue->addResponse(static fn (\Psr\Http\Message\RequestInterface $request): Response => new Response(200));
+$queue->isEmpty(); // false
 ```
 
 # Write your own client
