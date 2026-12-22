@@ -14,7 +14,7 @@ final class SleepConfig extends AbstractConfig
     public function __construct(
         public readonly int $from = 500,
         public readonly int $to = 1000,
-        public readonly bool $enabled = true,
+        public readonly bool $enabled = false,
     ) {
         if ($this->from >= $this->to) {
             throw new LogicException('Parameter $from is higher than $to.');
