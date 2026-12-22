@@ -5,6 +5,7 @@ namespace StrictPhp\HttpClients\Tests\Clients;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig;
+use StrictPhp\HttpClients\Clients\CircuitBreaker\CircuitBreakerConfig;
 use StrictPhp\HttpClients\Clients\CustomResponse\CustomResponseConfig;
 use StrictPhp\HttpClients\Clients\Event\EventConfig;
 use StrictPhp\HttpClients\Clients\Retry\RetryConfig;
@@ -20,6 +21,7 @@ final class ConfigTest extends TestCase
     {
         return [
             'cache response' => [new CacheResponseConfig()],
+            'circuit breaker' => [new CircuitBreakerConfig()],
             'custom response' => [new CustomResponseConfig()],
             'event' => [new EventConfig()],
             'sleep' => [new SleepConfig()],
