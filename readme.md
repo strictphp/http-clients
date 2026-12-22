@@ -4,7 +4,7 @@ The HTTP Clients package provides a collection of HTTP clients that can be used 
 
 ## Features
 
-> **All clients are disabled by default.** Adding a client to the middlewares does nothing until you enable it by its config (`enabled: true`), for all hosts or only for the hosts you need.
+> **All clients are disabled by default.** Adding a client to the middlewares does nothing until you enable it by its config (`enabled: true`, for `RetryClient` `tries` greater than 1), for all hosts or only for the hosts you need.
 
 - Uses PSR container for dependency injection.
 - **[CacheResponseClient](#cacheresponseclient-file)**: Utilizes PSR-6 (simple-cache) for caching responses, improving development speed by serving cached responses for subsequent requests.
@@ -184,6 +184,8 @@ MockClient use for tests, you define responses for current scope, each of them i
 ### RetryClient ([file](src/Clients/Retry/RetryClient.php))
 
 Retry client is designed to retry failed request with ability to define number of tries and allowlist (based on exception).
+
+It is disabled by default (`tries: 1`), enable it by `new RetryConfig(tries: 2)`.
 
 ### SleepClient ([file](src/Clients/Sleep/SleepClient.php))
 
