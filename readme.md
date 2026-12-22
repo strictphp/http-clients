@@ -36,6 +36,7 @@ Example:
 use Psr\Container\ContainerInterface;
 use Psr\Http\Client\ClientInterface;
 use StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseClientFactory;
+use StrictPhp\HttpClients\Clients\CircuitBreaker\CircuitBreakerClientFactory;
 use StrictPhp\HttpClients\Clients\CustomizeRequest\CustomizeRequestClientFactory;
 use StrictPhp\HttpClients\Clients\Event\EventClientFactory;
 use StrictPhp\HttpClients\Clients\Retry\RetryClientFactory;
@@ -50,6 +51,7 @@ use Strictphp\HttpClients\Iterators\FactoryToServiceIterator;
 // the order of classes is important, see image below
 $clients = [
     CacheResponseClientFactory::class, // used like first
+    CircuitBreakerClientFactory::class,
     RetryClientFactory::class,
     SleepClientFactory::class,
     EventClientFactory::class,

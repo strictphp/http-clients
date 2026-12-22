@@ -44,6 +44,7 @@ services:
 		arguments:
 			-
 				- @psrHttp.middleware.cacheResponse
+				- @psrHttp.middleware.circuitBreaker
 				- @psrHttp.middleware.retry
 				- @psrHttp.middleware.sleep
 				- @psrHttp.middleware.store
