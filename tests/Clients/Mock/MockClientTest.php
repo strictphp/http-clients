@@ -3,8 +3,10 @@
 namespace StrictPhp\HttpClients\Tests\Clients\Mock;
 
 use GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use StrictPhp\HttpClients\Clients\Mock\MockClient;
+use StrictPhp\HttpClients\Clients\Mock\TestQueue;
 use StrictPhp\HttpClients\Exceptions\LogicException;
 
 final class MockClientTest extends TestCase
@@ -33,5 +35,27 @@ final class MockClientTest extends TestCase
 
         $response1 = $client->sendRequest($request);
         self::assertSame('done', (string) $response1->getBody());
+
+        self::expectExceptionObject(new LogicException('Queue is empty'));
+        $client->sendRequest($request);
+    }
+
+    public function testQueueFilledLater(): void
+    {
+        $queue = new TestQueue([]);
+        $client = new MockClient($queue);
+        $request = new Request('GET', 'https://example.com/api/endpoint');
+
+        self::assertTrue($queue->isEmpty());
+        $queue->addResponse(new Response(201, [], 'created'));
+        $queue->addResponse(static fn (): Response => new Response(204));
+        self::assertFalse($queue->isEmpty());
+
+        $response1 = $client->sendRequest($request);
+        self::assertSame(201, $response1->getStatusCode());
+        self::assertSame('created', (string) $response1->getBody());
+
+        self::assertSame(204, $client->sendRequest($request)->getStatusCode());
+        self::assertTrue($queue->isEmpty());
     }
 }
