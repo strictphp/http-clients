@@ -19,10 +19,10 @@ services:
 	psrHttp.config.manager:
 		setup:
 			# addDefault is common for all hosts
-			- addDefault(StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig(604000, saveOnly: true))
-			- addDefault(StrictPhp\HttpClients\Clients\Store\StoreConfig(serialized: false, onSuccess: false))
+			- addDefault(StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig(604000, saveOnly: true, enabled: true))
+			- addDefault(StrictPhp\HttpClients\Clients\Store\StoreConfig(serialized: false, onSuccess: false, enabled: true))
 			# cofig for current host, rewrite default config
 			- add('www.cnb.cz', [
-				StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig(60, saveOnly: false),
-				StrictPhp\HttpClients\Clients\Store\StoreConfig(serialized: false, onSuccess: true), # save every request on success for this host, this not recomended on production
+				StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig(60, saveOnly: false, enabled: true),
+				StrictPhp\HttpClients\Clients\Store\StoreConfig(serialized: false, onSuccess: true, enabled: true), # save every request on success for this host, this not recomended on production
 			])

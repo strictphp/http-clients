@@ -72,7 +72,7 @@ use StrictPhp\HttpClients\Clients;
 return [
     'config' => [
         'default' => [ // sdílená konfigurace pro všechny domény
-            Clients\CacheResponse\CacheResponseConfig(604000, saveOnly: true)
+            Clients\CacheResponse\CacheResponseConfig(604000, saveOnly: true, enabled: true)
         ],
         'example.com' => [
             Clients\CacheResponse\CacheResponseConfig(enabled: false), // vypne cache pro example.com
