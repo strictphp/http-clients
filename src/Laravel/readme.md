@@ -72,7 +72,7 @@ use StrictPhp\HttpClients\Clients;
 return [
     'config' => [
         'default' => [ // shared configuration for all domains
-            Clients\CacheResponse\CacheResponseConfig(604000, saveOnly: true)
+            Clients\CacheResponse\CacheResponseConfig(604000, saveOnly: true, enabled: true)
         ],
         'example.com' => [
             Clients\CacheResponse\CacheResponseConfig(enabled: false), // disables cache for example.com

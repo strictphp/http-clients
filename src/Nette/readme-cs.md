@@ -64,12 +64,12 @@ services:
 	psrHttp.config.manager:
 		setup:
 			# pro všechny hosty
-			- addDefault(StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig(604000, saveOnly: true))
-			- addDefault(StrictPhp\HttpClients\Clients\Store\StoreConfig(serialized: false, onSuccess: false))
+			- addDefault(StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig(604000, saveOnly: true, enabled: true))
+			- addDefault(StrictPhp\HttpClients\Clients\Store\StoreConfig(serialized: false, onSuccess: false, enabled: true))
 			# konfigurace podle hosta
 			- add('www.cnb.cz', [
-				StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig(60, saveOnly: false),
-				StrictPhp\HttpClients\Clients\Store\StoreConfig(serialized: false, onSuccess: true), # uloží do keše každý request
+				StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseConfig(60, saveOnly: false, enabled: true),
+				StrictPhp\HttpClients\Clients\Store\StoreConfig(serialized: false, onSuccess: true, enabled: true), # uloží do keše každý request
 			])
 ```
 

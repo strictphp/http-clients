@@ -79,6 +79,8 @@ These examples demonstrate how to efficiently manage HTTP requests and responses
 
 Config manager is designed for setting different configuration per host (IP, domain). Each HTTP client can contain `Config` class in their namespace. 
 
+Every client is disabled by default (`enabled: false`), enable it by its config for all hosts or for the given host.
+
 **Setting up default configuration**
 
 ```php
@@ -86,7 +88,7 @@ use StrictPhp\HttpClients\Managers\ConfigManager;
 use StrictPhp\HttpClients\Clients\Sleep;
 
 // set up for SleepClient
-$config = new Sleep\SleepConfig(1000, 2000);
+$config = new Sleep\SleepConfig(1000, 2000, true);
 
 /** @var ConfigManager $configManager */
 $configManager->addDefault($config);
@@ -99,7 +101,7 @@ use StrictPhp\HttpClients\Managers\ConfigManager;
 use StrictPhp\HttpClients\Clients\Sleep;
 
 // set up for SleepClient
-$config = new Sleep\SleepConfig(1000, 2000);
+$config = new Sleep\SleepConfig(1000, 2000, true);
 
 /** @var ConfigManager $configManager */
 $configManager->add('strictphp.com', $config);
