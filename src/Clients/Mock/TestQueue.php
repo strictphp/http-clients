@@ -3,14 +3,15 @@
 namespace StrictPhp\HttpClients\Clients\Mock;
 
 use StrictPhp\HttpClients\Exceptions\LogicException;
+use StrictPhp\HttpClients\Helpers\Response;
 
 /**
- * @template T
+ * @phpstan-import-type inputType from Response
  */
 final class TestQueue
 {
     /**
-     * @param list<T> $data
+     * @param list<inputType> $data
      */
     public function __construct(
         private array $data,
@@ -19,7 +20,20 @@ final class TestQueue
     }
 
     /**
-     * @return T
+     * @param inputType $response
+     */
+    public function addResponse(mixed $response): void
+    {
+        $this->data[] = $response;
+    }
+
+    public function isEmpty(): bool
+    {
+        return $this->data === [];
+    }
+
+    /**
+     * @return inputType
      */
     public function first(): mixed
     {

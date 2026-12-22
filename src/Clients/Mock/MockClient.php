@@ -10,33 +10,29 @@ use StrictPhp\HttpClients\Helpers\Response;
 /**
  * @phpstan-import-type inputType from Response
  */
-final class MockClient implements ClientInterface
+final readonly class MockClient implements ClientInterface
 {
-    /**
-     * @var inputType|TestQueue<inputType>
-     */
-    private $content;
+    private TestQueue $queue;
 
     /**
-     * @param inputType|list<inputType>|TestQueue<inputType> $content
+     * Every response is returned only once, in the order of the queue.
+     *
+     * @param inputType|list<inputType>|TestQueue $content pass TestQueue to add responses later
      */
-    public function __construct($content)
+    public function __construct(mixed $content)
     {
-        if (is_array($content)) {
+        if ($content instanceof TestQueue) {
+            $this->queue = $content;
+        } elseif (is_array($content)) {
             /** @var list<inputType> $content */
-            $this->content = new TestQueue($content);
+            $this->queue = new TestQueue($content);
         } else {
-            $this->content = $content;
+            $this->queue = new TestQueue([$content]);
         }
     }
 
     public function sendRequest(RequestInterface $request): ResponseInterface
     {
-        return Response::fromContent(
-            $this->content instanceof TestQueue
-                ? $this->content->first()
-                : $this->content,
-            $request,
-        );
+        return Response::fromContent($this->queue->first(), $request);
     }
 }
