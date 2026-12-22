@@ -57,6 +57,7 @@ final class HttpClientsExtensionTest extends TestCase
                 'arguments' => [
                     [
                         '@psrHttp.middleware.cacheResponse',
+                        '@psrHttp.middleware.circuitBreaker',
                         '@psrHttp.middleware.retry',
                         '@psrHttp.middleware.sleep',
                         '@psrHttp.middleware.store',
@@ -73,6 +74,7 @@ final class HttpClientsExtensionTest extends TestCase
         Assert::assertTrue($container->getService('psrHttp.middlewares') instanceof ReverseIterator);
 
         Assert::assertTrue($container->getService('psrHttp.middleware.cacheResponse') instanceof ClientFactoryContract);
+        Assert::assertTrue($container->getService('psrHttp.middleware.circuitBreaker') instanceof ClientFactoryContract);
         Assert::assertTrue($container->getService('psrHttp.middleware.store') instanceof ClientFactoryContract);
         Assert::assertTrue($container->getService('psrHttp.middleware.sleep') instanceof ClientFactoryContract);
         Assert::assertTrue($container->getService('psrHttp.middleware.retry') instanceof ClientFactoryContract);

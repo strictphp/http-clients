@@ -12,6 +12,7 @@ use StrictPhp\HttpClients\Actions\FindExtensionFromHeadersAction;
 use StrictPhp\HttpClients\Actions\StreamAction;
 use StrictPhp\HttpClients\Clients\CacheResponse\Actions\CacheKeyMakerAction;
 use StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseClient;
+use StrictPhp\HttpClients\Clients\CircuitBreaker\CircuitBreakerClient;
 use StrictPhp\HttpClients\Clients\CustomizeRequest\CustomizeRequestClient;
 use StrictPhp\HttpClients\Clients\CustomResponse\CustomResponseClient;
 use StrictPhp\HttpClients\Clients\Event\Actions\MakePathAction;
@@ -104,6 +105,7 @@ class HttpClientsExtension extends CompilerExtension
         foreach (
             [
                 'cacheResponse' => CacheResponseClient::class,
+                'circuitBreaker' => CircuitBreakerClient::class,
                 'store' => StoreClient::class,
                 'sleep' => SleepClient::class,
                 'retry' => RetryClient::class,
@@ -123,6 +125,12 @@ class HttpClientsExtension extends CompilerExtension
         $parameters = [];
 
         if ($class === CacheResponseClient::class) {
+            $parameters = [
+                'cache' => $this->prefix('@cache'),
+            ];
+        }
+
+        if ($class === CircuitBreakerClient::class) {
             $parameters = [
                 'cache' => $this->prefix('@cache'),
             ];

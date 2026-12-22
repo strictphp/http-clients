@@ -6,6 +6,7 @@ The HTTP Clients package provides a collection of HTTP clients that can be used 
 
 - Uses PSR container for dependency injection.
 - **[CacheResponseClient](#cacheresponseclient-file)**: Utilizes PSR-6 (simple-cache) for caching responses, improving development speed by serving cached responses for subsequent requests.
+- **[CircuitBreakerClient](#circuitbreakerclient-file)**: Stops calling a host which is down, the pause after each failure in a row grows by the Fibonacci sequence (1, 2, 3, 5, ... minutes) up to a configured maximum.
 - **[CustomizeRequestClient](#customizerequestclient-file)**: You can modify the request before sending it.
 - **[EventClient](#eventclient-file)**: Dependent on PSR-14 (event-dispatcher) and enables you to attach events before, during, or after a request, which is useful for logging or other actions.
 - **[MainClient](#mainhttpclient-file)**: First middleware.
@@ -116,6 +117,19 @@ The CacheResponseClient utilizes PSR-6 (simple-cache) for caching responses, imp
 - **Development Efficiency**: Speeds up development by caching responses, reducing the need for repeated API calls during development.
 - **Local Testing**: Enable the `saveOnly` option in production to cache responses and download them for testing on localhost, ensuring consistency and performance.
 - **Customization**: Customize cache key preparation by implementing your own contract in [CacheKeyMakerAction.php](src/Actions/CacheKeyMakerAction.php).
+
+### CircuitBreakerClient ([file](src/Clients/CircuitBreaker/CircuitBreakerClient.php))
+
+After a failed request (`ClientExceptionInterface`) the next call to the same host is allowed after 1, 2, 3, 5, 8, ... minutes, at most `maxWaitMinutes`. Until then the client throws `ServiceUnavailableException` without calling the host. A successful response resets the counter. The state is kept in PSR-16 cache, so it survives between processes.
+
+It is disabled by default, enable it per host:
+
+```php
+use StrictPhp\HttpClients\Clients\CircuitBreaker\CircuitBreakerConfig;
+
+/** @var ConfigManager $configManager */
+$configManager->add('api.example.com', new CircuitBreakerConfig(enabled: true, maxWaitMinutes: 60));
+```
 
 ### CustomizeRequestClient ([file](src/Clients/CustomizeRequest/CustomizeRequestClient.php))
 

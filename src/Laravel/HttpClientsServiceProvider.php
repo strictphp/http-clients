@@ -12,6 +12,7 @@ use Psr\SimpleCache\CacheInterface;
 use StrictPhp\HttpClients\Actions\FindExtensionFromHeadersAction;
 use StrictPhp\HttpClients\Actions\StreamAction;
 use StrictPhp\HttpClients\Clients\CacheResponse\CacheResponseClientFactory;
+use StrictPhp\HttpClients\Clients\CircuitBreaker\CircuitBreakerClientFactory;
 use StrictPhp\HttpClients\Clients\CustomizeRequest\CustomizeRequestClientFactory;
 use StrictPhp\HttpClients\Clients\CustomResponse\CustomResponseClientFactory;
 use StrictPhp\HttpClients\Clients\Event\Actions\MakePathAction;
@@ -78,6 +79,19 @@ final class HttpClientsServiceProvider extends ServiceProvider
                     $serializableResponse,
                     $configManager,
                     $relativeDateToTtlService,
+                );
+            },
+        );
+        $this->app->singletonIf(
+            CircuitBreakerClientFactory::class,
+            static function (Application $application): CircuitBreakerClientFactory {
+                $cache = $application->make(self::ServiceCache);
+                assert($cache instanceof CacheInterface);
+
+                return new CircuitBreakerClientFactory(
+                    $cache,
+                    $application->make(ClockInterface::class),
+                    $application->make(ConfigManager::class),
                 );
             },
         );
