@@ -55,6 +55,7 @@ return [
     // 'config' => [],
     'factories' => [
         Clients\CacheResponse\CacheResponseClientFactory::class,
+        Clients\CircuitBreaker\CircuitBreakerClientFactory::class,
         Clients\CacheResponse\RetryClientFactory::class,
         Clients\CacheResponse\SleepClientFactory::class,
         Clients\Store\StoreClientFactory::class,
