@@ -118,6 +118,8 @@ final class HttpClientsServiceProvider extends ServiceProvider
                 return new Client();
             }
 
+            // fallback when guzzle is not installed, tests always have it
+            // @codeCoverageIgnoreStart
             if (class_exists(Psr18Client::class)) {
                 return new Psr18Client();
             }
@@ -125,6 +127,7 @@ final class HttpClientsServiceProvider extends ServiceProvider
             throw new LogicException(
                 sprintf('Register http client like service name %s.', self::ServiceMainClient),
             );
+            // @codeCoverageIgnoreEnd
         });
 
         $this->app->singletonIf(

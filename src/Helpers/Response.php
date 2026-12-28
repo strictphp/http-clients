@@ -35,7 +35,7 @@ final class Response
                 $body = file_get_contents($content);
 
                 if ($body === false) {
-                    throw new LogicException('Failed to read file: ' . $content);
+                    throw new LogicException('Failed to read file: ' . $content); // @codeCoverageIgnore
                 }
 
                 $body = rtrim($body);

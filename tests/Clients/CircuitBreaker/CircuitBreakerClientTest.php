@@ -90,7 +90,7 @@ final class CircuitBreakerClientTest extends TestCase
         $configManager = new ConfigManager();
         $configManager->add(self::Host, $config);
         $cache = Factories::createCache('circuit-breaker/' . $this->name());
-        $cache->delete('circuit-breaker-' . self::Host);
+        $cache->delete('http.clients.circuit.breaker.' . self::Host);
 
         return [new CircuitBreakerClient($server, $cache, $clock, $configManager), $server, $clock];
     }
