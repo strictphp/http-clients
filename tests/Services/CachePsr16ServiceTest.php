@@ -3,9 +3,11 @@
 namespace StrictPhp\HttpClients\Tests\Services;
 
 use Closure;
+use Exception;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\SimpleCache\CacheInterface;
 use StrictPhp\HttpClients\Tests\Factories;
 
 final class CachePsr16ServiceTest extends TestCase
@@ -38,5 +40,42 @@ final class CachePsr16ServiceTest extends TestCase
         Assert::assertTrue($cache->set($key, 'lorem ipsum', 1));
         Assert::assertSame('lorem ipsum', $cache->get($key));
         $cache->delete($key);
+    }
+
+    /**
+     * @return array<string, array{callable(CacheInterface): mixed}>
+     */
+    public static function provideUnsupportedMethodThrows(): array
+    {
+        return [
+            'clear' => [
+                static fn (CacheInterface $cache): bool => $cache->clear(),
+            ],
+            'getMultiple' => [
+                static fn (CacheInterface $cache): iterable => $cache->getMultiple(['key']),
+            ],
+            'setMultiple' => [
+                static fn (CacheInterface $cache): bool => $cache->setMultiple([
+                    'key' => 'value',
+                ]),
+            ],
+            'deleteMultiple' => [
+                static fn (CacheInterface $cache): bool => $cache->deleteMultiple(['key']),
+            ],
+            'has' => [
+                static fn (CacheInterface $cache): bool => $cache->has('key'),
+            ],
+        ];
+    }
+
+    /**
+     * @param callable(CacheInterface): mixed $call
+     */
+    #[DataProvider('provideUnsupportedMethodThrows')]
+    public function testUnsupportedMethodThrows(callable $call): void
+    {
+        $this->expectExceptionObject(new Exception('not implemented'));
+
+        $call(Factories::createCache('psr16service'));
     }
 }

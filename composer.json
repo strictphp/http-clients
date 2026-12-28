@@ -76,7 +76,7 @@
       "rm -rf tests/temp/*",
       "./vendor/bin/phpunit"
     ],
-    "test:coverage": "./vendor/bin/phpunit --coverage-text",
+    "test:coverage": "@coverage",
     "tests": [
       "rm -rf tests/temp/*",
       "vendor/bin/phpunit"

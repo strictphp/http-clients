@@ -10,6 +10,7 @@ use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
+use ReflectionClass;
 use StrictPhp\HttpClients\Responses\SerializableResponse;
 
 final class SerializableResponseTest extends TestCase
@@ -111,5 +112,26 @@ final class SerializableResponseTest extends TestCase
         Assert::assertSame($response->getProtocolVersion(), $response2->getProtocolVersion());
         Assert::assertSame($response->getProtocolVersion(), $response2->getProtocolVersion());
         Assert::assertSame($file === '' ? ((string) $response->getBody()) : '', (string) $response2->getBody());
+    }
+
+    public function testLegacySerializableInterface(): void
+    {
+        $response = new Response(201, [
+            'Content-Type' => 'text/plain',
+        ], 'body', '2.0', 'Created');
+        $serialized = (new SerializableResponse($response))->serialize();
+        self::assertSame($serialized, (string) new SerializableResponse($response));
+
+        $restored = (new ReflectionClass(SerializableResponse::class))->newInstanceWithoutConstructor();
+        $restored->unserialize($serialized);
+
+        self::assertSame(201, $restored->response->getStatusCode());
+        self::assertSame('Created', $restored->response->getReasonPhrase());
+        self::assertSame('2.0', $restored->response->getProtocolVersion());
+        self::assertSame([
+            'Content-Type' => ['text/plain'],
+        ], $restored->response->getHeaders());
+        self::assertSame('body', (string) $restored->response->getBody());
+        self::assertFalse($restored->hasExternalBody());
     }
 }

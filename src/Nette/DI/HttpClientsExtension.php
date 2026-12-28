@@ -74,6 +74,8 @@ class HttpClientsExtension extends CompilerExtension
         if ($clientDefinition->getFactory()->getEntity() === ClientInterface::class) {
             if (class_exists(Client::class)) {
                 $clientDefinition->setFactory(new Statement(Client::class));
+                // fallback when guzzle is not installed, tests always have it
+                // @codeCoverageIgnoreStart
             } elseif (class_exists(Psr18Client::class)) {
                 $clientDefinition->setFactory(new Statement(Psr18Client::class));
             } else {
@@ -81,6 +83,7 @@ class HttpClientsExtension extends CompilerExtension
                     sprintf('Register http client like service name %s.', $this->prefix('main.client')),
                 );
             }
+            // @codeCoverageIgnoreEnd
         }
     }
 
