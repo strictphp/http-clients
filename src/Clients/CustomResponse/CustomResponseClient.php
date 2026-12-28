@@ -21,7 +21,7 @@ class CustomResponseClient implements ClientInterface
         $config = $this->configManager->get(CustomResponseConfig::class, $request->getUri()->getHost());
 
         if ($config->enabled === false) {
-            $this->client->sendRequest($request);
+            return $this->client->sendRequest($request);
         }
 
         return Response::fromContent($config->content, $request);
